@@ -11,19 +11,27 @@ const blank = { name: '', phone: '', notes: '' }
 function Login() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [signup, setSignup] = useState(false)
+  const [notice, setNotice] = useState('')
   async function submit(e) {
-    e.preventDefault(); setBusy(true); setError('')
+    e.preventDefault(); setBusy(true); setError(''); setNotice('')
     const f = new FormData(e.target)
-    const { error } = await db.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') })
-    if (error) setError('Login nahi hua: ' + error.message)
+    const login = { email: f.get('email'), password: f.get('password') }
+    const { data, error } = signup
+      ? await db.auth.signUp({ ...login, options: { emailRedirectTo: window.location.origin + window.location.pathname } })
+      : await db.auth.signInWithPassword(login)
+    if (error) setError((signup ? 'Account nahi bana: ' : 'Login nahi hua: ') + error.message)
+    else if (signup && !data.session) setNotice('Email check karke account confirm karein, phir login karein.')
     setBusy(false)
   }
   return <form className="page" onSubmit={submit}>
     <h1>Business Hub</h1>
     <label>Email<input name="email" type="email" required /></label>
-    <label>Password<input name="password" type="password" required /></label>
+    <label>Password<input name="password" type="password" required minLength={signup ? 6 : undefined} autoComplete={signup ? 'new-password' : 'current-password'} /></label>
     {error && <p role="alert">{error}</p>}
-    <button className="primary" disabled={busy}>Login karein</button>
+    {notice && <p role="status">{notice}</p>}
+    <button className="primary" disabled={busy}>{signup ? 'Account banayein' : 'Login karein'}</button>
+    <button type="button" onClick={() => { setSignup(!signup); setError(''); setNotice('') }}>{signup ? 'Pehle se account hai? Login' : 'Naya account banayein'}</button>
   </form>
 }
 
