@@ -8,3 +8,11 @@ input,textarea,button{font:inherit;color:inherit;background:#17171f;border:1px s
 .card strong{font-size:32px}[role=alert]{color:#ff9a9a}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0d0d12;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;font-size:13px;color:#a3a3b5}nav [aria-current]{color:#a99fff;font-weight:700}
+select,progress{font:inherit;color:inherit;width:100%}
+select{background:#17171f;border:1px solid #2a2a36;border-radius:12px;padding:12px;min-height:48px}
+progress{accent-color:#6D5EF5;height:12px}h2{font-size:18px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero{background:linear-gradient(135deg,#6D5EF5,#3b2a9e)}
+.link{display:flex;flex-direction:column;text-align:left;border:0;background:none;padding:0}
+a{color:#a99fff;padding:12px;text-align:center;border:1px solid #2a2a36;border-radius:12px;text-decoration:none}
+.late{color:#ff9a9a}.card,button{transition:transform .15s}button:active{transform:scale(.97)}
